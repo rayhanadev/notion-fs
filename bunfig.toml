@@ -1,0 +1,8 @@
+[test]
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = [
+  "**/errors.ts",
+  "**/constants.ts",
+  "src/env.ts",
+  "src/utils/tests/*.ts",
+]

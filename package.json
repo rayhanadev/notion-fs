@@ -1,0 +1,66 @@
+{
+  "name": "@rayhanadev/notion-fs",
+  "version": "0.1.0",
+  "description": "A filesystem-like API for reading and writing Notion pages as Markdown",
+  "keywords": [
+    "effect",
+    "effect-ts",
+    "filesystem",
+    "markdown",
+    "notion",
+    "notion-api"
+  ],
+  "homepage": "https://github.com/rayhanadev/notion-fs#readme",
+  "bugs": {
+    "url": "https://github.com/rayhanadev/notion-fs/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rayhan Noufal Arayilakath <me@rayhanadev.com> (https://rayhanadev.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rayhanadev/notion-fs.git"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./effect": {
+      "types": "./dist/effect.d.ts",
+      "import": "./dist/effect.js",
+      "default": "./dist/effect.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "oxlint --type-aware",
+    "format": "oxfmt",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run build",
+    "prepare": "effect-language-service patch"
+  },
+  "dependencies": {
+    "@notionhq/client": "^5.11.0"
+  },
+  "devDependencies": {
+    "@effect/language-service": "^0.77.0",
+    "@factory/eslint-plugin": "^0.1.0",
+    "@types/bun": "latest",
+    "oxfmt": "^0.36.0",
+    "oxlint": "^1.51.0",
+    "oxlint-tsgolint": "^0.15.0"
+  },
+  "peerDependencies": {
+    "effect": ">=3.0.0",
+    "typescript": "^5"
+  }
+}
